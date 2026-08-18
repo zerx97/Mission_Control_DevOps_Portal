@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+
+<head>
+
+    <title>Login | DevOps Training Portal</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700;900&family=Rajdhani:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+
+</head>
+
+<body>
+
+<canvas id="starfield"></canvas>
+
+<div class="container">
+
+    <div class="row justify-content-center">
+
+        <div class="col-md-5">
+
+            <div class="auth-panel mt-5">
+
+                <div class="panel-header text-center">
+                    <div class="eyebrow">Access Terminal</div>
+                    <h2>Crew Login</h2>
+                </div>
+
+                <div class="card-body p-4 p-md-5">
+
+                    <form method="post"
+                          action="/login">
+
+                        <div class="mb-3">
+
+                            <label>Email</label>
+
+                            <input type="email"
+                                   name="email"
+                                   class="form-control"
+                                   placeholder="you@mission.dev"
+                                   required>
+
+                        </div>
+
+                        <div class="mb-3">
+
+                            <label>Password</label>
+
+                            <input type="password"
+                                   name="password"
+                                   class="form-control"
+                                   placeholder="••••••••"
+                                   required>
+
+                        </div>
+
+                        <div th:if="${error}"
+                             class="alert alert-danger">
+
+                            <span th:text="${error}"></span>
+
+                        </div>
+
+                        <div class="text-center mt-4">
+
+                            <button class="btn btn-warning btn-lg btn-custom w-100">
+
+                                Authenticate
+
+                            </button>
+
+                        </div>
+
+                        <div class="text-center mt-4">
+                            <a href="/register" style="font-size:0.85rem; color:var(--text-dim);">
+                                No crew badge yet? <span style="color:var(--cyan);">Register here</span>
+                            </a>
+                        </div>
+
+                    </form>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+<script th:src="@{/js/starfield.js}"></script>
+
+</body>
+
+</html>
